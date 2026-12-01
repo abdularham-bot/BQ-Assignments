@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Number Guessing Game ✦ 忍</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="chakra" aria-hidden="true"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <main class="card" id="card">
+    <div class="seal" aria-hidden="true">忍</div>
+
+    <div class="banner">
+      <span class="jp">忍者 数字当て</span>
+      <h1>Number Guessing Game</h1>
+    </div>
+
+    <p class="rules">
+      A secret number is hidden between <strong id="rangeText">1 and 10</strong>.
+      You have <strong>3 attempts</strong> to find it, ninja!
+    </p>
+
+    <div class="stage">
+      <svg class="mascot" id="mascot" data-mood="idle" viewBox="0 0 100 100" role="img" aria-label="Ninja mascot">
+        <path d="M24 100 Q30 88 50 90 Q70 88 76 100Z" fill="#ff7a1a" stroke="#1b1b2f" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M17 50 L9 30 L26 38 L27 12 L40 29 L50 6 L60 29 L73 12 L74 38 L91 30 L83 50Z" fill="#ffd23f" stroke="#1b1b2f" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="50" cy="58" r="30" fill="#ffe0c2" stroke="#1b1b2f" stroke-width="3"/>
+        <path d="M20 44 Q50 36 80 44 L80 57 Q50 49 20 57Z" fill="#1f3fa0" stroke="#1b1b2f" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="37" y="42" width="26" height="14" rx="2.5" fill="#c9d1dc" stroke="#1b1b2f" stroke-width="2.5"/>
+        <path d="M44 50 Q50 43.5 56 50 Q50 55.5 47 51.5" fill="none" stroke="#1b1b2f" stroke-width="1.8" stroke-linecap="round"/>
+        <g stroke="#1b1b2f" stroke-width="1.8" stroke-linecap="round">
+          <path d="M24 66 L35 69"/><path d="M24 72 L35 72"/><path d="M25 78 L35 75"/>
+          <path d="M76 66 L65 69"/><path d="M76 72 L65 72"/><path d="M75 78 L65 75"/>
+        </g>
+        <g class="eyes-normal">
+          <ellipse cx="39" cy="68" rx="5.5" ry="7" fill="#3a8dff" stroke="#1b1b2f" stroke-width="2"/>
+          <ellipse cx="61" cy="68" rx="5.5" ry="7" fill="#3a8dff" stroke="#1b1b2f" stroke-width="2"/>
+          <ellipse cx="39" cy="68" rx="2.5" ry="3.5" fill="#1b1b2f"/><ellipse cx="61" cy="68" rx="2.5" ry="3.5" fill="#1b1b2f"/>
+          <circle cx="40.5" cy="65.5" r="1.6" fill="#fff"/><circle cx="62.5" cy="65.5" r="1.6" fill="#fff"/>
+        </g>
+        <g class="eyes-happy" fill="none" stroke="#1b1b2f" stroke-width="3.5" stroke-linecap="round">
+          <path d="M32 70 Q39 60 46 70"/><path d="M54 70 Q61 60 68 70"/>
+        </g>
+        <ellipse class="tear" cx="35" cy="80" rx="2.5" ry="4" fill="#5ec8ff"/>
+        <ellipse class="tear" cx="65" cy="80" rx="2.5" ry="4" fill="#5ec8ff"/>
+        <path class="m-smile" d="M43 80 Q50 87 57 80" fill="none" stroke="#1b1b2f" stroke-width="3" stroke-linecap="round"/>
+        <path class="m-big" d="M40 78 Q50 95 60 78Z" fill="#c8262d" stroke="#1b1b2f" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse class="m-open" cx="50" cy="82" rx="4" ry="5" fill="#c8262d" stroke="#1b1b2f" stroke-width="2.5"/>
+        <path class="m-frown" d="M43 85 Q50 77 57 85" fill="none" stroke="#1b1b2f" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+
+      <div class="bubble">
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="difficulty">
+      <label for="difficulty">Rank</label>
+      <select id="difficulty">
+        <option value="10">Easy (1–10)</option>
+        <option value="50">Medium (1–50)</option>
+        <option value="100">Hard (1–100)</option>
+      </select>
+    </div>
+
+    <div class="hearts" id="hearts" aria-label="Lives left"></div>
+    <p class="attempts">Attempts left: <strong id="attemptsLeft">3</strong></p>
+
+    <div class="input-row">
+      <input type="number" id="guessInput" inputmode="numeric" placeholder="Enter a number" aria-label="Your guess" />
+      <button id="guessBtn">Guess!</button>
+    </div>
+
+    <p id="history" class="history">Your guesses: none yet</p>
+    <button id="playAgainBtn" class="play-again hidden">Play again</button>
+
+    <div class="score">
+      <div><span id="streak">0</span><small>Win streak 🔥</small></div>
+      <div><span id="wins">0</span><small>Total wins ⭐</small></div>
+    </div>
+
+    <div class="sfx" id="sfx" aria-hidden="true"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
